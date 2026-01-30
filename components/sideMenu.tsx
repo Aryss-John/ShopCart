@@ -1,0 +1,50 @@
+import React from "react";
+import Logo from "./logo";
+import { X } from "lucide-react";
+import { headerData } from "@/constants/data";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useOutsideClick } from "@/hooks";
+
+interface SideMenuProps {
+  isOpen: boolean;
+  onClose: () => void;
+}
+
+const SideMenu: React.FC<SideMenuProps> = ({ isOpen, onClose }) => {
+  const pathname = usePathname();
+  const sidebarRef = useOutsideClick<HTMLDivElement>(onClose);
+  return (
+    <div
+      className={`fixed inset-y-0 h-screen left-0 z-50 w-full text-white/80 bg-black/80 shadow-xl ${isOpen ? "translate-x-0" : "-translate-x-full"} hoverEffect`}
+    >
+      <div
+        ref={sidebarRef}
+        className="min-w-72 max-w-96 bg-black h-screen p-10 border-r border-r-shop_light_green/50 flex flex-col gap-6"
+      >
+        <div className="flex items-center justify-between">
+          <Logo className="text-white" spanDesign="group-hover:text-white" />
+          <button
+            className="hover:text-shop_light_green hoverEffect"
+            onClick={onClose}
+          >
+            <X />
+          </button>
+        </div>
+        <div className="flex flex-col space-y-3 font-medium tracking-wide">
+          {headerData?.map((item) => (
+            <Link
+              key={item.title}
+              href={item?.href}
+              className={`hover:text-shop_light_green hoverEffect relative group ${pathname === item.href && "text-white"}`}
+            >
+              {item?.title}
+            </Link>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default SideMenu;
